@@ -5,11 +5,27 @@
  *
  * Navigation and branding for the site
  */
+
+import React, { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ShoppingCart, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useCart } from "@/lib/store/cart";
 
-export const Header = () => {
+export const Header = React.memo(function Header() {
+  const router = useRouter();
+  const [searchQuery, setSearchQuery] = useState("");
+  const items = useCart((state) => state.items);
+  const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
+
+  const handleSearch = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter" && searchQuery.trim()) {
+      router.push(`/?search=${encodeURIComponent(searchQuery.trim())}`);
+      setSearchQuery("");
+    }
+  };
+
   return (
     <header className="sticky top-0 z-40 bg-white/30 backdrop-blur border-b border-border">
       <div className="container mx-auto px-4 py-4 flex items-center justify-between">
@@ -30,9 +46,9 @@ export const Header = () => {
             <input
               type="search"
               placeholder="Search products..."
-              value={""}
-              onChange={(e) => {}}
-              onKeyDown={(e) => {}}
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onKeyDown={handleSearch}
               className="flex-1 bg-transparent outline-none text-sm text-foreground placeholder:text-muted-foreground"
             />
           </div>
@@ -43,10 +59,11 @@ export const Header = () => {
           <Button asChild variant="outline" size="icon-sm" className="relative" title="Shopping cart">
             <Link href="/cart" className="relative">
               <ShoppingCart className="w-5 h-5" />
-
-              <span className="absolute -top-2 -right-2 w-5 h-5 bg-destructive text-destructive-foreground text-xs font-bold rounded-full flex items-center justify-center">
-                9+
-              </span>
+              {itemCount > 0 && (
+                <span className="absolute -top-2 -right-2 w-5 h-5 bg-destructive text-destructive-foreground text-xs font-bold rounded-full flex items-center justify-center">
+                  {itemCount > 9 ? "9+" : itemCount}
+                </span>
+              )}
             </Link>
           </Button>
 
@@ -57,4 +74,6 @@ export const Header = () => {
       </div>
     </header>
   );
-};
+});
+
+Header.displayName = "Header";
