@@ -5,19 +5,7 @@ import { notFound } from "next/navigation";
 import { executeQuery } from "@/lib/graphql/client";
 import { ProductDetailsClient } from "@/components/pages/ProductDetailsClient";
 import { ProductDetailsSkeleton } from "@/components/product/SkeletonLoader";
-import type { Product } from "@/lib/graphql/types";
-
-interface ProductDetailResponse {
-  getProducts: {
-    result: {
-      products: Product[];
-    };
-  };
-}
-
-interface ProductPageProps {
-  params: Promise<{ uid: string }>;
-}
+import type { Product, GetProductsResponse, ProductPageProps } from "@/lib/graphql/types";
 
 /**
  * Product Details Page (PDP)
@@ -66,7 +54,7 @@ async function getProductMetadata(uid: string): Promise<Metadata> {
       }
     }`;
 
-    const response = await executeQuery<ProductDetailResponse>(query);
+    const response = await executeQuery<GetProductsResponse>(query);
     const product = response.data?.getProducts?.result?.products?.[0];
 
     if (!product) {
@@ -184,7 +172,7 @@ async function ProductDetailsContent({ uid }: { uid: string }) {
       }
     }`;
 
-    const response = await executeQuery<ProductDetailResponse>(query);
+    const response = await executeQuery<GetProductsResponse>(query);
     const product = response.data?.getProducts?.result?.products?.[0];
 
     if (!product) {

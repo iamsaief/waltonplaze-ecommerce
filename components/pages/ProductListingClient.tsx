@@ -26,21 +26,8 @@ import {
 } from "@/lib/graphql/queries";
 import { PAGINATION_CONFIG } from "@/lib/config";
 import { toast } from "sonner";
-import type { Product } from "@/lib/graphql/types";
 import { Filter } from "lucide-react";
-
-interface ProductListingResponse {
-  getProducts: {
-    message: string;
-    statusCode: number;
-    result: {
-      count: number;
-      products: Product[];
-    };
-  };
-}
-
-type SortOption = "price-asc" | "price-desc" | "name-asc" | "newest";
+import type { Product, GetProductsResponse, ProductSortOption } from "@/lib/graphql/types";
 
 export const ProductListingClient = React.memo(function ProductListingClient() {
   const router = useRouter();
@@ -58,7 +45,7 @@ export const ProductListingClient = React.memo(function ProductListingClient() {
   const minPriceParam = searchParams.get("minPrice");
   const maxPriceParam = searchParams.get("maxPrice");
   const categoryParam = searchParams.get("category");
-  const sortParam: SortOption = (searchParams.get("sort") as SortOption) || "newest";
+  const sortParam: ProductSortOption = (searchParams.get("sort") as ProductSortOption) || "newest";
   const inStockParam = searchParams.get("inStock") === "true";
   const searchParam = searchParams.get("search") || "";
 
@@ -118,7 +105,7 @@ export const ProductListingClient = React.memo(function ProductListingClient() {
           }
         }`;
 
-      const response = await executeQuery<ProductListingResponse>(query);
+      const response = await executeQuery<GetProductsResponse>(query);
 
       // Check for GraphQL errors
       if (!response.data?.getProducts) {

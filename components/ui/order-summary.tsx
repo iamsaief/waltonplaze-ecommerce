@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { formatPrice } from "@/lib/utils/price";
-import type { CartItem } from "@/lib/store/cart";
+import type { CartItem } from "@/lib/graphql/types";
 import { calculateCartTotals } from "@/lib/store/cart";
 import Link from "next/link";
 import { Button } from "./button";
