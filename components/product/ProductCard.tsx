@@ -131,7 +131,10 @@ export const ProductCard = React.memo(function ProductCard({ product, onAddToCar
   const imageUrl = product.images?.[0]?.url || "/images/placeholder.jpg";
 
   return (
-    <div className="group flex flex-col bg-white rounded-lg border border-border overflow-hidden hover:shadow-lg transition-shadow duration-300">
+    <div className="relative group flex flex-col bg-white rounded-lg border border-border overflow-hidden hover:shadow-md transition-shadow duration-300 cursor-pointer">
+      {/* Absolute Link Overlay */}
+      <Link href={`/product/${product.uid}`} className="absolute inset-0 z-10" />
+
       {/* Image Container */}
       <div className="relative w-full aspect-square bg-secondary overflow-hidden">
         <Image
@@ -166,7 +169,7 @@ export const ProductCard = React.memo(function ProductCard({ product, onAddToCar
             onClick={handleAddToCart}
             disabled={isOutOfStock || isAdded}
             size="sm"
-            className="bg-accent hover:bg-accent/90 text-accent-foreground gap-2"
+            className="bg-accent hover:bg-accent/90 text-accent-foreground gap-2 relative z-20"
           >
             <ShoppingCart className="w-4 h-4" />
             {isAdded ? "Added" : "Add to Cart"}
@@ -182,8 +185,8 @@ export const ProductCard = React.memo(function ProductCard({ product, onAddToCar
         </div>
 
         {/* Product Name */}
-        <h3 className="font-semibold text-sm text-foreground line-clamp-2 hover:text-primary transition-colors">
-          <Link href={`/product/${product.uid}`}>{truncate(product.enName, 50)}</Link>
+        <h3 className="font-semibold text-sm text-foreground line-clamp-2 hover:text-primary transition-colors group-hover:underline underline-offset-2">
+          {truncate(product.enName, 50)}
         </h3>
 
         {/* Price Section */}
