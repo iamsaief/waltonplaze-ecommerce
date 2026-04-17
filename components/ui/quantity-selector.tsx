@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { Minus, Plus } from "lucide-react";
 
 interface QuantitySelectorProps {
@@ -33,7 +32,7 @@ export const QuantitySelector = function QuantitySelector({
   };
 
   return (
-    <div className={`flex items-center gap-2 rounded-full border border-border bg-background p-1 ${className}`}>
+    <div className={`flex items-center gap-2 rounded-full border border-border p-1 ${className}`}>
       <button
         type="button"
         onClick={handleDecrement}

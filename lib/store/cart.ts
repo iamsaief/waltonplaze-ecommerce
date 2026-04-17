@@ -153,6 +153,22 @@ export const useCart = create<CartStore>()(
   )
 )
 
+export interface CartTotals {
+  subtotal: number
+  tax: number
+  total: number
+}
+
+export function calculateCartTotals(items: CartItem[], taxPercentage = 15): CartTotals {
+  const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0)
+  const tax = Math.round(subtotal * (taxPercentage / 100))
+  return {
+    subtotal,
+    tax,
+    total: subtotal + tax,
+  }
+}
+
 /**
  * Utility: Get cart item by product ID and variant code
  * Useful for checking current quantity, price, etc

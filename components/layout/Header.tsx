@@ -68,7 +68,7 @@ export const Header = React.memo(function Header() {
           </Button>
 
           <Button asChild variant="default" size="sm" className="hidden sm:flex gap-2">
-            <Link href="/cart">Checkout</Link>
+            <Link href="/checkout">Checkout</Link>
           </Button>
         </div>
       </div>

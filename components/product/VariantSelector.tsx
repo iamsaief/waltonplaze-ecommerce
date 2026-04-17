@@ -64,9 +64,6 @@ export const VariantSelector = React.memo(function VariantSelector({
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex-1">
-                    {/* Variant Description */}
-                    <p className="text-sm font-medium text-foreground">{variant?.itemDescription}</p>
-
                     {/* Variant Details */}
                     {variant.ebsItemCode && (
                       <p className="text-xs text-muted-foreground mt-1">SKU: {variant.ebsItemCode}</p>
@@ -78,11 +75,16 @@ export const VariantSelector = React.memo(function VariantSelector({
 
                   {/* Price */}
                   <div className="text-right flex-shrink-0">
-                    <p className="font-bold text-foreground">{formatPrice(variant.price)}</p>
+                    <p className="font-bold text-foreground">{formatPrice(variant.mrpPrice)}</p>
 
                     {/* Discount Badge if applicable */}
                     {variant.discount && (
-                      <p className="text-xs font-semibold text-destructive mt-1">-{variant.discount}%</p>
+                      <p className="text-xs font-semibold text-destructive mt-1">
+                        -
+                        {variant.discount.type === "percentage"
+                          ? `${variant.discount.amount}%`
+                          : `${Math.round((variant.discount.amount / variant.mrpPrice) * 100)}%`}
+                      </p>
                     )}
                   </div>
                 </div>
