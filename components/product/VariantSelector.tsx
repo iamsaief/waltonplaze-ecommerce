@@ -29,17 +29,17 @@ export const VariantSelector = React.memo(function VariantSelector({
   selectedVariantCode,
   onVariantSelect,
 }: VariantSelectorProps) {
-  // If no variants or only one, don't show selector
-  if (!variants || variants.length <= 1) {
-    return null;
-  }
-
   const handleSelectVariant = useCallback(
     (variant: ProductVariant) => {
       onVariantSelect(variant);
     },
     [onVariantSelect],
   );
+
+  // If no variants or only one, don't show selector
+  if (!variants || variants.length <= 1) {
+    return null;
+  }
 
   return (
     <div className="space-y-4 border-t border-border pt-4">
@@ -60,7 +60,6 @@ export const VariantSelector = React.memo(function VariantSelector({
                 className={`relative p-3 rounded-lg border-2 transition-all text-left group ${
                   isSelected ? "border-accent bg-accent/5" : "border-border hover:border-accent"
                 } ${isOutOfStock ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
-                aria-selected={isSelected}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex-1">

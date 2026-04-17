@@ -1,9 +1,19 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { executeQuery } from "@/lib/graphql/client";
 import { ProductDetailsClient } from "@/components/pages/ProductDetailsClient";
 import { ProductDetailsSkeleton } from "@/components/product/SkeletonLoader";
+import type { Product } from "@/lib/graphql/types";
+
+interface ProductDetailResponse {
+  getProducts: {
+    result: {
+      products: Product[];
+    };
+  };
+}
 
 interface ProductPageProps {
   params: Promise<{ uid: string }>;
@@ -56,7 +66,7 @@ async function getProductMetadata(uid: string): Promise<Metadata> {
       }
     }`;
 
-    const response = await executeQuery<any>(query);
+    const response = await executeQuery<ProductDetailResponse>(query);
     const product = response.data?.getProducts?.result?.products?.[0];
 
     if (!product) {
@@ -174,7 +184,7 @@ async function ProductDetailsContent({ uid }: { uid: string }) {
       }
     }`;
 
-    const response = await executeQuery<any>(query);
+    const response = await executeQuery<ProductDetailResponse>(query);
     const product = response.data?.getProducts?.result?.products?.[0];
 
     if (!product) {
@@ -182,9 +192,9 @@ async function ProductDetailsContent({ uid }: { uid: string }) {
         <div className="container mx-auto px-4 py-16 text-center">
           <h1 className="text-2xl font-bold text-foreground mb-2">Product Not Found</h1>
           <p className="text-muted-foreground mb-4">The product you are looking for could not be found.</p>
-          <a href="/" className="text-accent hover:underline">
+          <Link href="/" className="text-accent hover:underline">
             Back to shop
-          </a>
+          </Link>
         </div>
       );
     }
@@ -198,9 +208,9 @@ async function ProductDetailsContent({ uid }: { uid: string }) {
         <p className="text-muted-foreground mb-4">
           {error instanceof Error ? error.message : "An error occurred while loading the product"}
         </p>
-        <a href="/" className="text-accent hover:underline">
+        <Link href="/" className="text-accent hover:underline">
           Back to shop
-        </a>
+        </Link>
       </div>
     );
   }

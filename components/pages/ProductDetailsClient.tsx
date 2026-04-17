@@ -15,6 +15,7 @@
  */
 
 import React, { useState, useCallback, useMemo, useEffect } from "react";
+import Link from "next/link";
 import { Heart, Share2, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -23,7 +24,7 @@ import { VariantSelector } from "@/components/product/VariantSelector";
 import { SpecTabGroup } from "@/components/product/SpecTabGroup";
 import { QuantitySelector } from "@/components/ui/quantity-selector";
 import { useCart } from "@/lib/store/cart";
-import { formatPrice, getDiscountPercentage } from "@/lib/utils/price";
+import { formatPrice } from "@/lib/utils/price";
 import { getStockStatus } from "@/lib/utils/formatting";
 import { toast } from "sonner";
 import type { Product, ProductVariant } from "@/lib/graphql/types";
@@ -158,7 +159,7 @@ export const ProductDetailsClient = React.memo(function ProductDetailsClient({ p
     } finally {
       setIsAddingToCart(false);
     }
-  }, [selectedVariant, quantity, product, pricing.price, addToCart]);
+  }, [selectedVariant, quantity, product, pricing.price, pricing.discountPercent, addToCart]);
 
   // Handle share
   const handleShare = useCallback(() => {
@@ -181,13 +182,13 @@ export const ProductDetailsClient = React.memo(function ProductDetailsClient({ p
     <div className="container mx-auto px-4 py-8">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-sm text-muted-foreground mb-8">
-        <a href="/" className="hover:text-foreground transition-colors">
+        <Link href="/" className="hover:text-foreground transition-colors">
           Home
-        </a>
+        </Link>
         <span>/</span>
-        <a href="/" className="hover:text-foreground transition-colors">
+        <Link href="/" className="hover:text-foreground transition-colors">
           Products
-        </a>
+        </Link>
         <span>/</span>
         <span className="text-foreground truncate">{product.enName}</span>
       </div>

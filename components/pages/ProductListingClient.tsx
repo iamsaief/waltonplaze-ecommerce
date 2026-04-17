@@ -21,14 +21,26 @@ import {
   getUniqueCategories,
   filterByPrice,
   filterByCategory,
-  filterByBrand,
   filterInStock,
   sortProducts,
 } from "@/lib/graphql/queries";
 import { PAGINATION_CONFIG } from "@/lib/config";
 import { toast } from "sonner";
-import type { Product, ProductsListResponse } from "@/lib/graphql/types";
-import { Filter, ChevronDown } from "lucide-react";
+import type { Product } from "@/lib/graphql/types";
+import { Filter } from "lucide-react";
+
+interface ProductListingResponse {
+  getProducts: {
+    message: string;
+    statusCode: number;
+    result: {
+      count: number;
+      products: Product[];
+    };
+  };
+}
+
+type SortOption = "price-asc" | "price-desc" | "name-asc" | "newest";
 
 export const ProductListingClient = React.memo(function ProductListingClient() {
   const router = useRouter();
@@ -46,7 +58,7 @@ export const ProductListingClient = React.memo(function ProductListingClient() {
   const minPriceParam = searchParams.get("minPrice");
   const maxPriceParam = searchParams.get("maxPrice");
   const categoryParam = searchParams.get("category");
-  const sortParam = searchParams.get("sort") || "newest";
+  const sortParam: SortOption = (searchParams.get("sort") as SortOption) || "newest";
   const inStockParam = searchParams.get("inStock") === "true";
   const searchParam = searchParams.get("search") || "";
 
@@ -106,7 +118,7 @@ export const ProductListingClient = React.memo(function ProductListingClient() {
           }
         }`;
 
-      const response = await executeQuery<any>(query);
+      const response = await executeQuery<ProductListingResponse>(query);
 
       // Check for GraphQL errors
       if (!response.data?.getProducts) {
@@ -175,7 +187,7 @@ export const ProductListingClient = React.memo(function ProductListingClient() {
     }
 
     // Apply sorting
-    result = sortProducts(result, sortParam as any);
+    result = sortProducts(result, sortParam);
 
     return result;
   }, [products, priceRange, selectedCategory, inStockOnly, sortParam, searchParam]);
@@ -268,7 +280,7 @@ export const ProductListingClient = React.memo(function ProductListingClient() {
       <div className="mb-8">
         {searchParam ? (
           <>
-            <h1 className="text-4xl font-bold text-foreground mb-2">Search Results for "{searchParam}"</h1>
+            <h1 className="text-4xl font-bold text-foreground mb-2">Search Results for &ldquo;{searchParam}&rdquo;</h1>
             <p className="text-muted-foreground">
               {filteredAndSortedProducts.length} product{filteredAndSortedProducts.length !== 1 ? "s" : ""} found
             </p>

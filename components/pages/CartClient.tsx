@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { Trash2, ArrowLeft, ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/store/cart";
@@ -102,7 +103,13 @@ export function CartClient() {
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex flex-1 items-start gap-4">
                     {item.imageUrl ? (
-                      <img src={item.imageUrl} alt={item.productName} className="h-24 w-24 rounded-2xl object-cover" />
+                      <Image
+                        src={item.imageUrl}
+                        alt={item.productName}
+                        width={96}
+                        height={96}
+                        className="h-24 w-24 rounded-2xl object-cover"
+                      />
                     ) : (
                       <div className="flex h-24 w-24 items-center justify-center rounded-2xl bg-secondary text-muted-foreground">
                         No image
@@ -133,7 +140,7 @@ export function CartClient() {
                       <DialogHeader>
                         <DialogTitle>Remove item?</DialogTitle>
                         <DialogDescription>
-                          Are you sure you want to remove "{item.productName}" from your cart?
+                          Are you sure you want to remove &ldquo;{item.productName}&rdquo; from your cart?
                         </DialogDescription>
                       </DialogHeader>
                       <DialogFooter>

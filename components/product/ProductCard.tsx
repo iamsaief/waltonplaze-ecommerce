@@ -20,10 +20,10 @@
 import React, { useMemo, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ShoppingCart, Heart } from "lucide-react";
+import { ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/store/cart";
-import { formatPrice, getDiscountBadge } from "@/lib/utils/price";
+import { formatPrice } from "@/lib/utils/price";
 import { getStockStatus, truncate } from "@/lib/utils/formatting";
 import { toast } from "sonner";
 import type { Product } from "@/lib/graphql/types";

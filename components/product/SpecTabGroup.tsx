@@ -104,7 +104,7 @@ export const SpecTabGroup = React.memo(function SpecTabGroup({ product }: SpecTa
               <div key={index}>
                 <h3 className="font-semibold text-foreground mb-2 capitalize">{description.enLabel}</h3>
                 <div className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                  {description.values?.map((item: any, i: number) => (
+                  {description.values?.map((item: { enName: string }, i: number) => (
                     <div key={i} dangerouslySetInnerHTML={{ __html: item.enName }} />
                   ))}
                 </div>
@@ -125,7 +125,7 @@ export const SpecTabGroup = React.memo(function SpecTabGroup({ product }: SpecTa
                   {service.enLabel}
                 </h3>
                 <div className="list-disc list-inside space-y-1 ml-4 text-sm text-muted-foreground">
-                  {service.values?.map((item: any, i: number) => (
+                  {service.values?.map((item: { enName: string }, i: number) => (
                     <div key={i} dangerouslySetInnerHTML={{ __html: item.enName }} />
                   ))}
                 </div>
@@ -143,7 +143,7 @@ export const SpecTabGroup = React.memo(function SpecTabGroup({ product }: SpecTa
               <div key={index}>
                 <h3 className="font-semibold text-foreground mb-2">{term.enLabel}</h3>
                 <div className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                  {term.values?.map((item: any, i: number) => (
+                  {term.values?.map((item: { enName: string }, i: number) => (
                     <div key={i} dangerouslySetInnerHTML={{ __html: item.enName }} />
                   ))}
                 </div>
